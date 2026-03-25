@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rocket League - Il Videogioco Calcistico Definitivo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 3px solid #00d4ff;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 10px #00d4ff;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 2px solid #ff0080;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1.5rem;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #00d4ff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero {
+            background: white;
+            border-radius: 10px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .stats {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .stats h2 {
+            color: #667eea;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .gameplay-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .gameplay-section h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+        }
+
+        .gameplay-list {
+            list-style: none;
+            columns: 2;
+            gap: 2rem;
+        }
+
+        .gameplay-list li {
+            background: #f5f5f5;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #00d4ff;
+            border-radius: 4px;
+        }
+
+        .gameplay-list li:before {
+            content: "⚽ ";
+            margin-right: 0.5rem;
+            color: #667eea;
+        }
+
+        .platforms {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .platforms h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+        }
+
+        .platform-list {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .platform {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .platform:hover {
+            transform: scale(1.1);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+            margin-top: 1.5rem;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 212, 255, 0.6);
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 2px solid #00d4ff;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            nav a {
+                display: block;
+                margin: 0.5rem 0;
+            }
+
+            .gameplay-list {
+                columns: 1;
+            }
+
+            .hero {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎮 ROCKET LEAGUE</h1>
+        <p>Il Calcio con Macchine Supersoniche</p>
+    </header>
+
+    <nav>
+        <a href="#about">Chi Siamo</a>
+        <a href="#features">Caratteristiche</a>
+        <a href="#gameplay">Gioco</a>
+        <a href="#platforms">Piattaforme</a>
+        <a href="#stats">Statistiche</a>
+    </nav>
+
+    <div class="container">
+        <section class="hero" id="about">
+            <h2>Benvenuto nel Calcio Futuristico</h2>
+            <p>
+                Rocket League è il videogioco calcistico più adrenalinico del momento. Pilota veicoli supersonici 
+                in una sfida calcistica intensa e spettacolare. Unisciti a milioni di giocatori in tutto il mondo 
+                e dimostra le tue abilità nel più grande torneo calcistico intergalattico.
+            </p>
+            <a href="https://www.rocketleague.com/" target="_blank" class="cta-button">Gioca Adesso</a>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <div class="icon">🚗</div>
+                <h3>Veicoli Personalizzabili</h3>
+                <p>Crea il tuo stile unico con centinaia di customizzazioni. Serbatoi, ruote, antenne e molto altro per mostrare la tua personalità.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">⚽</div>
+                <h3>Calcio Dinamico</h3>
+                <p>Regole di calcio classiche combinate con la fisica realistica del gioco. Ogni colpo conta, ogni movimento è strategico.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">👥</div>
+                <h3>Multiplayer Globale</h3>
+                <p>Gioca con amici o sfida giocatori da tutto il mondo. Arene cross-platform per un'esperienza senza confini.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">🏆</div>
+                <h3>Competizioni Professionali</h3>
+                <p>RLCS (Rocket League Championship Series) è il principale circuito esports. Torneo mondiale con premi milionari.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">🎯</div>
+                <h3>Modalità di Gioco Varie</h3>
+                <p>Dalla Classica 3v3 al 2v2, 1v1 fino a modalità speciali come Rumble con potenziamenti casualmente assegnati.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">📊</div>
+                <h3>Sistema di Ranking</h3>
+                <p>Sali di livello dal Bronzo al Grand Champion. Ranking affidabile basato su abilità per garantire partite competitive ed equilibrate.</p>
+            </div>
+        </section>
+
+        <section class="stats" id="stats">
+            <h2>Numeri che Parlano</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">350M+</div>
+                    <div class="stat-label">Giocatori Totali</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Anni di Storia</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Arene Disponibili</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">150M+</div>
+                    <div class="stat-label">Ore Giocate Mensili</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="gameplay-section" id="gameplay">
+            <h2>Come Funziona?</h2>
+            
+            <h3 style="color: #667eea; margin-top: 1.5rem; margin-bottom: 1rem;">🎯 Obiettivo del Gioco</h3>
+            <p style="margin-bottom: 1.5rem;">
+                Pilota la tua auto supersonica e segnare gol nella porta avversaria! Usa il boost per volare e eseguire 
+                acrobazie spettacolari. La squadra che segna il maggior numero di gol vince la partita.
+            </p>
+
+            <h3 style="color: #667eea; margin-top: 1.5rem; margin-bottom: 1rem;">⏱️ Tempi e Durata</h3>
+            <ul class="gameplay-list">
+                <li><strong>Tempo Regolamentare:</strong> 5 minuti di gioco intenso</li>
+                <li><strong>Tempi Supplementari:</strong> Se il risultato è in pareggio, si gioca fino a quando una squadra segna il gol decisivo</li>
+                <li><strong>Golden Goal:</strong> Il primo gol segnato in supplementare termina immediatamente la partita</li>
+            </ul>
+
+            <h3 style="color: #667eea; margin-top: 1.5rem; margin-bottom: 1rem;">👥 Modalità di Gioco</h3>
+            <ul class="gameplay-list">
+                <li><strong>1v1:</strong> 1 vs 1 - Sfida uno contro uno per sfide personali intense</li>
+                <li><strong>2v2:</strong> 2 vs 2 - Modalità cooperativa in coppie, perfetta per giocare con amici</li>
+                <li><strong>3v3:</strong> 3 vs 3 - La modalità classica e più equilibrata per squadre complete</li>
+            </ul>
+
+            <h3 style="color: #667eea; margin-top: 1.5rem; margin-bottom: 1rem;">🚗 Meccaniche di Gioco</h3>
+            <ul class="gameplay-list">
+                <li><strong>Accelerazione:</strong> Accelera naturalmente oppure raccogli boost sparsi per velocità massima</li>
+                <li><strong>Volo:</strong> Usa il boost per decollare e volare verso la palla in aria</li>
+                <li><strong>Doppio Salto:</strong> Esegui acrobazie aeree per colpire la palla da angolazioni impossibili</li>
+                <li><strong>Fisica Realistica:</strong> Ogni colpo ha peso e conseguenze realistiche sulla palla</li>
+                <li><strong>Team Play:</strong> La cooperazione squadra è essenziale per la difesa e l'attacco</li>
+            </ul>
+
+            <h3 style="color: #667eea; margin-top: 1.5rem; margin-bottom: 1rem;">🏆 Altre Modalità Disponibili</h3>
+            <ul class="gameplay-list">
+                <li><strong>Rumble:</strong> Stessa azione di base con potenziamenti casualmente assegnati durante la partita</li>
+                <li><strong>Dropshot:</strong> La palla distrugge il campo e devi mandarla nella zona avversaria difesa</li>
+                <li><strong>Snow Day:</strong> Con un disco di ghiaccio che scivola e rimbalza in modo imprevedibile</li>
+                <li><strong>Hoops:</strong> Variante con canestri da basket al posto delle porte tradizionali</li>
+            </ul>
+        </section>
+
+        <section class="platforms" id="platforms">
+            <h2>Dove Giocare?</h2>
+            <div class="platform-list">
+                <div class="platform">🖥️ PC (Steam)</div>
+                <div class="platform">🎮 PlayStation</div>
+                <div class="platform">🎮 Xbox</div>
+                <div class="platform">🍎 Nintendo Switch</div>
+            </div>
+        </section>
+
+        <section class="hero">
+            <h2>Sei Pronto?</h2>
+            <p>Unisciti alla comunità globale di Rocket League e diventa una leggenda delle arene supersoniche. Il calcio non sarà mai più lo stesso!</p>
+            <a href="https://www.rocketleague.com/" target="_blank" class="cta-button">Scarica Gratuitamente</a>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Rocket League | Informazioni non ufficiali</p>
+        <p>Rocket League è un marchio registrato di Psyonix Studio, Inc.</p>
+        <p>Per informazioni ufficiali visita <a href="https://www.rocketleague.com/" style="color: #00d4ff; text-decoration: none;">www.rocketleague.com</a></p>
+    </footer>
+</body>
+</html>
